@@ -4,7 +4,7 @@
   "description": "Automatically update PR branches when the base branch advances",
   "main": "dist/index.js",
   "scripts": {
-    "build": "ncc build src/main.ts -o dist --source-map --license licenses.txt",
+    "build": "node -e \"process.env.TYPESCRIPT_LOOKUP_PATH = 'build-tools'; require('node:child_process').execFileSync(process.execPath, [require.resolve('@vercel/ncc/dist/ncc/cli.js'), ...process.argv.slice(1)], {stdio: 'inherit'})\" -- build src/main.ts -o dist --source-map --license licenses.txt",
     "test": "vitest run",
     "test:watch": "vitest",
     "lint": "tsc --noEmit"
@@ -23,7 +23,10 @@
     "@types/js-yaml": "^4.0.9",
     "@types/node": "^24.0.0",
     "@vercel/ncc": "^0.38.3",
-    "typescript": "^5.7.0",
+    "typescript": "^7.1.2",
     "vitest": "^3.0.0"
-  }
+  },
+  "workspaces": [
+    "build-tools"
+  ]
 }

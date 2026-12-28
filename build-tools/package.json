@@ -1,0 +1,8 @@
+{
+  "name": "auto-update-branches-build",
+  "private": true,
+  "description": "JavaScript TypeScript compiler for ncc",
+  "devDependencies": {
+    "typescript": "^6.0.3"
+  }
+}
